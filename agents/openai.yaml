@@ -1,0 +1,4 @@
+interface:
+  display_name: "Paper Revision Workflow"
+  short_description: "Coordinate reviewer replies and paper revisions"
+  default_prompt: "Use $paper-revision-workflow with my decision file, letter Overleaf ID, and manuscript Overleaf ID to address one reviewer request at a time."
