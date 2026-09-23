@@ -16,11 +16,11 @@ description: >-
 
 Coordinate the scientific response, manuscript implementation, and response-letter update without merging the responsibilities of the companion skills.
 
-## Required companions
+## Bundled workflow components
 
-Read and follow the global `template-letter` skill for decision extraction, reviewer-comment fidelity, response structure, and blue manuscript quotations.
+This repository is a self-contained package. Read and follow the bundled `template-letter` skill at `bundled-skills/template-letter/SKILL.md` for decision extraction, reviewer-comment fidelity, response structure, and blue manuscript quotations.
 
-Read and follow the global `overleaf-paper-sync` skill separately for each Overleaf repository. Preserve its authentication, clean-worktree, preflight, validation, commit, rebase, and push rules.
+Read and follow the bundled `overleaf-paper-sync` skill at `bundled-skills/overleaf-paper-sync/SKILL.md` separately for each Overleaf repository. Preserve its authentication, clean-worktree, preflight, validation, commit, rebase, and push rules. Do not require users to install either companion skill separately.
 
 Read [references/comment-lifecycle.md](references/comment-lifecycle.md) before processing the first comment in a revision.
 
@@ -29,8 +29,9 @@ Read [references/comment-lifecycle.md](references/comment-lifecycle.md) before p
 Collect these inputs once per revision:
 
 1. **Decision file**: PDF, DOCX, TXT, email export, or another readable decision document.
-2. **Letter Overleaf ID**: project containing `LetterR2.tex` or the response letter.
-3. **Manuscript Overleaf ID**: project containing the revised paper.
+2. **Original submitted manuscript**: the manuscript version evaluated by the reviewers, preferably the original PDF and, when available, its source project or main `.tex` file.
+3. **Letter Overleaf ID**: project containing `LetterR2.tex` or the response letter.
+4. **Manuscript Overleaf ID**: project containing the revised paper.
 
 Accept optionally:
 
@@ -49,11 +50,12 @@ Retain these inputs for subsequent comments in the same task. Do not ask the use
 ## Initialize the revision
 
 1. Verify both Overleaf IDs and map each remote to its correct role. Never push letter changes to the manuscript project or manuscript changes to the letter project.
-2. Read the decision file and build an exact inventory of editor and reviewer comments using `template-letter`.
+2. Read the decision file and build an exact inventory of editor and reviewer comments using the bundled `template-letter` skill.
 3. Pull both clean projects with `overleaf-paper-sync`; inspect and preserve uncommitted user changes.
-4. Identify the main manuscript file, bibliography, response letter, figures, algorithms, appendices, and relevant code repository.
-5. Create `paper-revision-tracker.md` beside the local clones from [assets/revision-tracker-template.md](assets/revision-tracker-template.md). Keep it outside both Git repositories unless the user explicitly requests otherwise.
-6. Record comment identifiers, exact summaries, dependencies, and status. Use `E.n` for editor requests and `R<reviewer>.<request>` for reviewer requests.
+4. Compare the original submitted manuscript with the current revised manuscript project. Use the original as the baseline for identifying pre-review wording, original numbering, claims, and reviewer-requested changes.
+5. Identify the main manuscript file, bibliography, response letter, figures, algorithms, appendices, and relevant code repository.
+6. Create `paper-revision-tracker.md` beside the local clones from [assets/revision-tracker-template.md](assets/revision-tracker-template.md). Keep it outside both Git repositories unless the user explicitly requests otherwise.
+7. Record comment identifiers, exact summaries, dependencies, baseline locations in the original manuscript, and status. Use `E.n` for editor requests and `R<reviewer>.<request>` for reviewer requests.
 
 ## Mandatory fresh-sync rule
 

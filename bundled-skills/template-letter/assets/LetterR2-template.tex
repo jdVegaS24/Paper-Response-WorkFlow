@@ -1,0 +1,65 @@
+\documentclass[12pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,bm}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+\begin{document}
+
+\begin{flushright}
+\today
+\end{flushright}
+
+\textbf{@@EDITOR_NAME@@} \newline
+Editor, @@JOURNAL_NAME@@ \newline
+\newline
+Dear Editor: \newline
+\newline
+\indent We would like to express our gratitude for handling the review process of our manuscript. We also greatly appreciate the Reviewers for their constructive comments and suggestions, which helped us improve the quality of the manuscript entitled ``@@PAPER_TITLE@@'' (ID: @@MANUSCRIPT_ID@@).
+
+For clarity, figures, equations, references, sections, propositions, appendices, and tables from the updated manuscript are identified with the acronym UM. The text in {\textcolor{blue}{blue}} indicates changes made in the updated manuscript with respect to the original manuscript.
+
+We look forward to hearing from you regarding our revised manuscript and stand ready to respond to any further questions or comments. \\ \\
+
+Sincerely,\\
+The Authors.
+
+% Remove this page when the editor supplied no comments.
+\clearpage
+\section*{Editor's Comments}
+\textbf{Editor's comment.}
+\begin{itemize}
+    \item \textit{@@EDITOR_COMMENT_1@@}
+\end{itemize}
+
+\textbf{Authors' response.}
+@@EDITOR_RESPONSE@@
+
+% Duplicate this entire reviewer block for each reviewer.
+\clearpage
+\section{Reviewer 1's Comments}
+\textbf{Reviewer's comment.}
+\textit{@@REVIEWER_1_GENERAL_ASSESSMENT@@}\\
+
+\textbf{Authors' response.}
+@@REVIEWER_1_GENERAL_RESPONSE@@
+
+\begin{enumerate}[label=\textbf{1.\arabic*},itemsep=2pt,parsep=10pt]
+\item \textbf{Reviewer's comment.}
+\textit{@@REVIEWER_1_REQUEST_1@@}\label{1.1}
+
+\textbf{Authors' response.}
+@@REVIEWER_1_RESPONSE_1@@
+
+\begin{description}
+\item[]
+\textbf{Text in manuscript: @@MANUSCRIPT_LOCATION_1@@}
+\newline \\
+\textsf{\textcolor{blue}{@@REVISED_MANUSCRIPT_TEXT_1@@}}
+\end{description}
+\end{enumerate}
+
+\end{document}

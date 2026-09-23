@@ -1,6 +1,7 @@
 # Paper Revision Tracker
 
 Decision file: `@@DECISION_FILE@@`
+Original submitted manuscript: `@@ORIGINAL_MANUSCRIPT@@`
 Letter Overleaf ID: `@@LETTER_OVERLEAF_ID@@`
 Manuscript Overleaf ID: `@@MANUSCRIPT_OVERLEAF_ID@@`
 Manuscript title: `@@MANUSCRIPT_TITLE@@`

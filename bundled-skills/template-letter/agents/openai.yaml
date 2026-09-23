@@ -1,0 +1,4 @@
+interface:
+  display_name: "Template Letter"
+  short_description: "Build response letters from journal decisions"
+  default_prompt: "Use $template-letter with this Overleaf project ID and decision file to prepare a structured response letter."

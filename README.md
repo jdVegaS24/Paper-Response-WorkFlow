@@ -6,7 +6,7 @@ This repository packages the `paper-revision-workflow` Codex skill for coordinat
 2. a response-letter Overleaf project, and
 3. a revised-manuscript Overleaf project.
 
-It is designed for a one-comment-at-a-time workflow such as:
+It is a self-contained package: the companion `template-letter` and `overleaf-paper-sync` skills are included under `bundled-skills/` and do not need to be installed separately. It is designed for a one-comment-at-a-time workflow such as:
 
 - analyze one reviewer concern,
 - draft the `Authors' response`,
@@ -21,9 +21,11 @@ Use this skill when you have at least:
 
 1. `Decision file`
    - PDF, DOCX, TXT, exported email, or similar.
-2. `Letter Overleaf project ID`
+2. `Original submitted manuscript`
+   - the version reviewed by the journal, preferably the original PDF and source when available.
+3. `Letter Overleaf project ID`
    - the project that contains the response letter.
-3. `Manuscript Overleaf project ID`
+4. `Manuscript Overleaf project ID`
    - the project that contains the revised paper.
 
 Optional inputs:
@@ -75,6 +77,8 @@ Typical progression:
 ## Repo contents
 
 - [SKILL.md](./SKILL.md): main skill instructions
+- [bundled-skills/template-letter/SKILL.md](./bundled-skills/template-letter/SKILL.md): bundled response-letter rules
+- [bundled-skills/overleaf-paper-sync/SKILL.md](./bundled-skills/overleaf-paper-sync/SKILL.md): bundled Overleaf Git synchronization rules
 - [references/comment-lifecycle.md](./references/comment-lifecycle.md): state machine for each comment
 - [assets/revision-tracker-template.md](./assets/revision-tracker-template.md): tracker template
 - [agents/openai.yaml](./agents/openai.yaml): display metadata
@@ -84,17 +88,19 @@ Typical progression:
 Inputs:
 
 - decision letter: `DecisionLetter.pdf`
+- original submitted manuscript: `PaperEnviado.pdf`
 - letter Overleaf ID: `6a6b6f2575f4d47eeeb00631`
 - manuscript Overleaf ID: `693542bcc1463188f5e5d984`
 
 Example task:
 
 ```text
-Use $paper-revision-workflow with DecisionLetter.pdf, letter project 6a6b6f2575f4d47eeeb00631, and manuscript project 693542bcc1463188f5e5d984. Let's answer R1-8 and then update the manuscript and response letter.
+Use $paper-revision-workflow with DecisionLetter.pdf, original manuscript PaperEnviado.pdf, letter project 6a6b6f2575f4d47eeeb00631, and manuscript project 693542bcc1463188f5e5d984. Let's answer R1-8 and then update the manuscript and response letter.
 ```
 
 ## Notes
 
-- The skill assumes Overleaf Git synchronization is handled through the companion `overleaf-paper-sync` skill.
+- The package includes `template-letter` and `overleaf-paper-sync` under `bundled-skills/`; separate installations are not required.
+- The original submitted manuscript is mandatory because it provides the baseline for comparing reviewer-requested changes and original numbering.
 - Do not place Overleaf tokens in repo files, commit messages, or remote URLs.
 - The workflow is strongest when used together with a local copy of the decision letter and the two Overleaf-backed repos.
