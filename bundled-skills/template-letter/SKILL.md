@@ -7,8 +7,8 @@ description: >-
   readable attachment. Use for journal rebuttal letters, revision letters, editor responses,
   point-by-point reviewer responses, LetterR2.tex creation, or Spanish requests such as
   "carta de respuesta a revisores". Preserve the project's existing LaTeX style, copy comments
-  verbatim, organize the editor and each reviewer on separate pages, and synchronize through
-  Overleaf Git.
+  verbatim in shaded comment boxes, preserve the user's established LetterR2 layout, and
+  synchronize through Overleaf Git.
 ---
 
 # Template Letter
@@ -44,13 +44,13 @@ Read [references/format-contract.md](references/format-contract.md) before creat
 8. Create an internal checklist mapping every extracted comment to its destination: editor page, reviewer overview, or numbered reviewer request. Verify counts before editing LaTeX.
 9. If `LetterR2.tex` already exists, preserve its preamble, visual conventions, useful responses, labels, and manuscript quotations. Modify only the requested portions.
 10. If no response letter exists, copy the bundled template to `LetterR2.tex`, replace metadata placeholders, and expand the reviewer blocks.
-11. Build the letter according to the format contract:
-   - page 1: editor, journal, title, manuscript ID, explanatory conventions, and sign-off;
-   - page 2: editor comments only when the editor supplied comments;
-   - one new page per reviewer;
-   - unnumbered reviewer overview first;
-   - numbered requests afterward;
-   - each request followed by `Authors' response` and, when applicable, the changed manuscript text in blue.
+11. Build the letter according to the format contract and bundled `LetterR2-template.tex`:
+   - opening page: manuscript ID, paper title, journal, authors, editor, cover-letter heading, the standard UM/OM explanatory paragraph, and sign-off;
+   - preserve the standard introductory paragraph verbatim;
+   - start `Editor Comments` on a new page after the opening page; let the editor section flow across as many pages as needed;
+   - reproduce editor comments and reviewer comments verbatim in the shaded `reviewercomment` boxes, with authors' responses outside the boxes;
+   - start every reviewer section on a fresh page, with its general assessment first and unnumbered, followed by that reviewer's point-by-point comments;
+   - each reviewer comment is followed by `Authors' response` and, when applicable, the verified changed manuscript text in blue;
    - every reference made by the authors to the updated manuscript uses the exact UM notation defined in the format contract.
 12. When drafting substantive responses, verify every claimed revision against the updated manuscript, code, figures, tables, or experiments. Never claim that text or results were added unless they actually exist.
 13. When only a skeleton is requested, preserve comments verbatim and insert concise response/manuscript placeholders. Do not invent responses.
@@ -72,10 +72,10 @@ If the supplied decision file is unreadable, incomplete, password-protected, or 
 ## Output rules
 
 - Default filename: `LetterR2.tex`.
-- Keep reviewer general assessments outside `enumerate`.
-- Number requests as `1.1`, `1.2`, `2.1`, and so on using the reviewer section number.
-- Start editor and reviewer sections with `\clearpage`.
-- Use singular `Reviewer's comment` for each request and `Authors' response` for the reply.
+- Keep the reviewer's general assessment in its own shaded box, labeled `[R1-0] [General Assessment]` (substitute the reviewer number), before actionable requests.
+- Preserve the response project's reviewer identifiers; for the canonical template, use `[R1-1]`, `[R1-2]`, etc. in shaded-box titles, and do not duplicate those numbers in the comment text.
+- Start the editor section after the cover page with `\clearpage`; let it flow naturally across pages. Start every reviewer section on a fresh page with `\clearpage`.
+- Use the shaded `reviewercomment` box style from the bundled template for verbatim editor and reviewer comments. Keep authors' responses outside the boxes; label them `Authors' response:`.
 - Quote inserted manuscript text in blue and identify its section, equation, figure, table, appendix, or reference.
 - Preserve UM/OM conventions when the project already uses them.
 - In `Authors' response`, manuscript-location headings, and explanatory prose, refer to updated-manuscript objects only with these exact forms: `(UM,~Fig.~\#)`, `(UM,~Eq.~(\#))`, `[UM,~Ref.~[\#]]`, `[UM,~Sec.~\#]`, `[UM,~Prop.~\#]`, `[UM,~Remark~\#]`, and `(UM,~Table~\#)`.

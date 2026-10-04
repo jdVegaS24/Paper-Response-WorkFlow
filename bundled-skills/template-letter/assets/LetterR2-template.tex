@@ -1,65 +1,92 @@
-\documentclass[12pt]{article}
+\documentclass[11pt]{article}
 
 \usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amssymb,amsfonts,bm}
-\usepackage{enumitem}
 \usepackage{xcolor}
-\usepackage{graphicx}
+\usepackage{tcolorbox}
 \usepackage{hyperref}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{psfrag}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue
+}
+
+\definecolor{commentbg}{RGB}{245, 247, 250}
+\definecolor{commentframe}{RGB}{70, 130, 180}
+
+\newtcolorbox{reviewercomment}[2][]{
+  colback=commentbg,
+  colframe=commentframe,
+  fonttitle=\bfseries,
+  title={#2},
+  boxrule=0.8pt,
+  arc=2pt,
+  left=10pt,
+  right=10pt,
+  top=8pt,
+  bottom=8pt,
+  #1
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
 
 \begin{document}
 
-\begin{flushright}
-\today
-\end{flushright}
+% Opening page: preserve the reference LetterR2 metadata and cover layout.
+\textbf{Manuscript ID:} @@MANUSCRIPT-ID@@ \\
+\textbf{Paper:} @@PAPER-TITLE@@ \\
+\textbf{Journal:} @@JOURNAL-NAME@@ \\
+\textbf{Authors:} @@AUTHORS@@ \\
+\textbf{Editor:} @@EDITOR-NAME@@
+\date{@@LETTER-DATE@@}
 
-\textbf{@@EDITOR_NAME@@} \newline
-Editor, @@JOURNAL_NAME@@ \newline
-\newline
-Dear Editor: \newline
-\newline
-\indent We would like to express our gratitude for handling the review process of our manuscript. We also greatly appreciate the Reviewers for their constructive comments and suggestions, which helped us improve the quality of the manuscript entitled ``@@PAPER_TITLE@@'' (ID: @@MANUSCRIPT_ID@@).
+\thispagestyle{empty}
 
-For clarity, figures, equations, references, sections, propositions, appendices, and tables from the updated manuscript are identified with the acronym UM. The text in {\textcolor{blue}{blue}} indicates changes made in the updated manuscript with respect to the original manuscript.
+\section*{Cover Letter to the Editor and Reviewers}
 
-We look forward to hearing from you regarding our revised manuscript and stand ready to respond to any further questions or comments. \\ \\
+Dear @@EDITOR-SALUTATION@@,
 
-Sincerely,\\
-The Authors.
+We wish to express our sincere gratitude for your thorough, constructive, and insightful evaluation of our manuscript titled \textbf{``@@PAPER-TITLE@@''} (\texttt{@@MANUSCRIPT-ID@@}). We deeply appreciate the time and effort devoted by the Editorial Board and the Reviewers to provide their valuable feedback. @@DECISION-CONTEXT@@
 
-% Remove this page when the editor supplied no comments.
+We have carefully analyzed all the comments and recommendations. In response, we are executing a comprehensive revision of the manuscript to address every issue raised. In the point-by-point sections below, all editor and reviewer comments are reproduced verbatim in shaded boxes, followed by our detailed responses and precise manuscript revisions. For clarity purposes, the figures, equations, references, sections, propositions, appendices and tables included in this response that refer to the updated manuscript (UM) are labeled as (UM,~Fig.~\#), (UM,~Eq.~(\#)), [UM,~Ref.~[\#]], [UM,~Sec.~\#], [UM,~Prop.~\#], [UM,~Remark~\#], and (UM,~Table~\#), respectively. Likewise, to refer to the original manuscript (OM), we use the previously defined abbreviations with the acronym OM. Also, the text in {\textcolor{blue}{blue}} font refers to the changes made in the updated manuscript with respect to the original manuscript.
+
+\vspace{1em}
+\noindent Sincerely,\\
+\textit{The authors}
+
+% The editor section starts on a fresh page and may continue onto later pages.
 \clearpage
-\section*{Editor's Comments}
-\textbf{Editor's comment.}
-\begin{itemize}
-    \item \textit{@@EDITOR_COMMENT_1@@}
-\end{itemize}
+\section*{Editor Comments}
 
-\textbf{Authors' response.}
-@@EDITOR_RESPONSE@@
+\begin{reviewercomment}{[AE-0] [General Assessment]}
+\textit{@@EDITOR-COMMENT@@}
+\end{reviewercomment}
+\noindent\textbf{Authors' response:} @@EDITOR-RESPONSE@@
 
-% Duplicate this entire reviewer block for each reviewer.
+% Start each reviewer on a fresh page. Duplicate this section for each reviewer.
 \clearpage
-\section{Reviewer 1's Comments}
-\textbf{Reviewer's comment.}
-\textit{@@REVIEWER_1_GENERAL_ASSESSMENT@@}\\
+\section{Reviewer 1 Comments}
 
-\textbf{Authors' response.}
-@@REVIEWER_1_GENERAL_RESPONSE@@
+\begin{reviewercomment}{[R1-0] [General Assessment]}
+\textit{@@REVIEWER-1-GENERAL-ASSESSMENT@@}
+\end{reviewercomment}
+\noindent\textbf{Authors' response:} @@REVIEWER-1-GENERAL-RESPONSE@@
 
-\begin{enumerate}[label=\textbf{1.\arabic*},itemsep=2pt,parsep=10pt]
-\item \textbf{Reviewer's comment.}
-\textit{@@REVIEWER_1_REQUEST_1@@}\label{1.1}
+% Duplicate one shaded comment box and response block for every numbered request.
+\begin{reviewercomment}{[R1-1]}
+\textit{@@REVIEWER-1-COMMENT-1@@}
+\end{reviewercomment}
+\noindent\textbf{Authors' response:} @@REVIEWER-1-RESPONSE-1@@
 
-\textbf{Authors' response.}
-@@REVIEWER_1_RESPONSE_1@@
-
-\begin{description}
-\item[]
-\textbf{Text in manuscript: @@MANUSCRIPT_LOCATION_1@@}
-\newline \\
-\textsf{\textcolor{blue}{@@REVISED_MANUSCRIPT_TEXT_1@@}}
-\end{description}
-\end{enumerate}
+\\
+\textbf{Manuscript Changes:} [UM,~Sec.~@@UM-SECTION-1@@]
+\begin{quote}
+\textcolor{blue}{@@VERIFIED-REVISED-MANUSCRIPT-TEXT-1@@}
+\end{quote}
 
 \end{document}

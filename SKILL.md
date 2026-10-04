@@ -18,20 +18,33 @@ Coordinate the scientific response, manuscript implementation, and response-lett
 
 ## Bundled workflow components
 
-This repository is a self-contained package. Read and follow the bundled `template-letter` skill at `bundled-skills/template-letter/SKILL.md` for decision extraction, reviewer-comment fidelity, response structure, and blue manuscript quotations.
+This repository is a self-contained package. Read and follow [bundled-skills/template-letter/SKILL.md](bundled-skills/template-letter/SKILL.md) for decision extraction, reviewer-comment fidelity, response structure, and manuscript quotations. Its `assets/LetterR2-template.tex` and `references/format-contract.md` define the mandatory response-letter format.
 
-Read and follow the bundled `overleaf-paper-sync` skill at `bundled-skills/overleaf-paper-sync/SKILL.md` separately for each Overleaf repository. Preserve its authentication, clean-worktree, preflight, validation, commit, rebase, and push rules. Do not require users to install either companion skill separately.
+Read and follow [bundled-skills/overleaf-paper-sync/SKILL.md](bundled-skills/overleaf-paper-sync/SKILL.md) separately for each Overleaf repository. Preserve its authentication, clean-worktree, preflight, validation, commit, rebase, and push rules. Do not require users to install either companion skill separately.
 
 Read [references/comment-lifecycle.md](references/comment-lifecycle.md) before processing the first comment in a revision.
+
+## Mandatory response-letter format
+
+Use the bundled `template-letter` format contract and template for every new response letter. When an Overleaf project already contains the user's response-letter template, inspect it and preserve its established layout; the user's project is the visual and structural source of truth. The canonical format in this package is based on the user's Overleaf letter template and requires:
+
+- an opening page with manuscript ID, paper title, journal, authors, editor, the standard explanation of UM/OM notation and blue revision text, and the authors' sign-off;
+- this standard opening paragraph, kept verbatim unless the user asks to change it:
+  `We have carefully analyzed all the comments and recommendations. In response, we are executing a comprehensive revision of the manuscript to address every issue raised. In the point-by-point sections below, all editor and reviewer comments are reproduced verbatim in shaded boxes, followed by our detailed responses and precise manuscript revisions. For clarity purposes, the figures, equations, references, sections, propositions, appendices and tables included in this response that refer to the updated manuscript (UM) are labeled as (UM, Fig. #), (UM, Eq. (#)), [UM, Ref. [#]], [UM, Sec. #], [UM, Prop. #], [UM, Remark #], and (UM, Table #), respectively. Likewise, to refer to the original manuscript (OM), we use the previously defined abbreviations with the acronym OM. Also, the text in blue font refers to the changes made in the updated manuscript with respect to the original manuscript.`
+- an Editor Comments section after the opening page, allowed to flow onto as many pages as needed;
+- every editor and reviewer comment reproduced verbatim in the shaded `reviewercomment` box style, followed by the authors' response outside the box;
+- every reviewer section starting on a fresh page, with no forced page break between that reviewer's individual comments unless needed for layout;
+- exact journal and manuscript metadata from the decision and manuscript sources; never leave template placeholders or invent missing details.
+
+Do not substitute another bundled or globally installed response-letter style for this format. Keep requested user-specific changes to this format explicit and scoped.
 
 ## Inputs
 
 Collect these inputs once per revision:
 
 1. **Decision file**: PDF, DOCX, TXT, email export, or another readable decision document.
-2. **Original submitted manuscript**: the manuscript version evaluated by the reviewers, preferably the original PDF and, when available, its source project or main `.tex` file.
-3. **Letter Overleaf ID**: project containing `LetterR2.tex` or the response letter.
-4. **Manuscript Overleaf ID**: project containing the revised paper.
+2. **Letter Overleaf ID**: project containing `LetterR2.tex` or the response letter.
+3. **Manuscript Overleaf ID**: project containing the revised paper.
 
 Accept optionally:
 
@@ -50,12 +63,11 @@ Retain these inputs for subsequent comments in the same task. Do not ask the use
 ## Initialize the revision
 
 1. Verify both Overleaf IDs and map each remote to its correct role. Never push letter changes to the manuscript project or manuscript changes to the letter project.
-2. Read the decision file and build an exact inventory of editor and reviewer comments using the bundled `template-letter` skill.
+2. Read the decision file and build an exact inventory of editor and reviewer comments using `template-letter`.
 3. Pull both clean projects with `overleaf-paper-sync`; inspect and preserve uncommitted user changes.
-4. Compare the original submitted manuscript with the current revised manuscript project. Use the original as the baseline for identifying pre-review wording, original numbering, claims, and reviewer-requested changes.
-5. Identify the main manuscript file, bibliography, response letter, figures, algorithms, appendices, and relevant code repository.
-6. Create `paper-revision-tracker.md` beside the local clones from [assets/revision-tracker-template.md](assets/revision-tracker-template.md). Keep it outside both Git repositories unless the user explicitly requests otherwise.
-7. Record comment identifiers, exact summaries, dependencies, baseline locations in the original manuscript, and status. Use `E.n` for editor requests and `R<reviewer>.<request>` for reviewer requests.
+4. Identify the main manuscript file, bibliography, response letter, figures, algorithms, appendices, and relevant code repository.
+5. Create `paper-revision-tracker.md` beside the local clones from [assets/revision-tracker-template.md](assets/revision-tracker-template.md). Keep it outside both Git repositories unless the user explicitly requests otherwise.
+6. Record comment identifiers, exact summaries, dependencies, and status. Use `E.n` for editor requests and `R<reviewer>.<request>` for reviewer requests.
 
 ## Mandatory fresh-sync rule
 
@@ -152,14 +164,15 @@ Use this order by default:
 6. Re-read the final manuscript diff and capture the exact inserted or revised text and its final location.
 7. Check letter-project status and complete a new fresh letter pull immediately before editing the response letter.
 8. Update the response letter with the definitive response, evidence, manuscript location, and exact blue quotation using `template-letter`.
-   Format the manuscript-change heading as a compact location label only:
+   Preserve the established response-letter style for the manuscript-change heading:
    `\\ \\`
    `\textbf{Manuscript Changes:} [UM,~Sec.~I]`
-   or the corresponding UM object such as `(UM,~Fig.~\#)`, `(UM,~Eq.~(\#))`,
+   with the corresponding UM location inline. Use the corresponding
+   UM object such as `(UM,~Fig.~\#)`, `(UM,~Eq.~(\#))`,
    `(UM,~Table~\#)`, `[UM,~Ref.~[\#]]`, `[UM,~Prop.~\#]`, or
    `[UM,~Remark~\#]`. Do not write narrative phrasing in the heading such as
-   `In [UM,~Sec.~I], we added...`; place any explanation or quoted blue
-   manuscript text after this heading. If another block follows a displayed
+   `Manuscript Changes: In [UM,~Sec.~I], we added...`; place any explanation or quoted blue
+   manuscript text after this heading inside the established `quote` environment. If another block follows a displayed
    environment such as `quote`, do not use `\\ \\` immediately after
    `\end{quote}` because LaTeX raises `There's no line here to end`; use a
    safe vertical-space command such as `\vspace{1em}` before the next heading.
@@ -183,6 +196,17 @@ Use this order by default:
    `reviewercomment` text when the box title already identifies the comment,
    e.g. use `[R1-2]` in the title and omit the leading `2.` from the italicized
    comment body.
+
+   When one reviewer response reports changes in two or more distinct manuscript
+   locations, use separate `Manuscript Changes:` blocks, each with its own inline
+   UM location and matching quotation. Do not combine unrelated excerpts under a
+   mixed heading. Give a revised algorithm, figure, or table its own matching block
+   and reproduce the complete revised object directly below it. Preserve figures or
+   tables already reproduced by the author; reorganize them under the correct
+   location instead of deleting or replacing them. Do not place text from one
+   manuscript location under another location's heading, and do not announce a
+   location unless its corresponding revised content is reproduced or explicitly
+   cross-referenced.
 9. Validate the response against both the decision comment and final manuscript. Confirm that every author-generated manuscript reference uses the exact UM convention: `(UM,~Fig.~\#)`, `(UM,~Eq.~(\#))`, `[UM,~Ref.~[\#]]`, `[UM,~Sec.~\#]`, `[UM,~Prop.~\#]`, `[UM,~Remark~\#]`, or `(UM,~Table~\#)`, and verify every UM reference number against the current manuscript citation mapping. Remove promises that were not implemented.
 10. Commit and push the letter with `Codex: document response to R1.1`.
 11. Mark the tracker entry `Completed` and record both commit hashes and verification performed.

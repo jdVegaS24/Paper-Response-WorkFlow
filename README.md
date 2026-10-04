@@ -15,18 +15,22 @@ It is a self-contained package: the companion `template-letter` and `overleaf-pa
 - update the response letter with the final verified text,
 - sync the letter to Overleaf.
 
+## Response-letter template
+
+New letters use the bundled `template-letter/assets/LetterR2-template.tex`, modeled on the user's established Overleaf response-letter project. The opening page carries the journal and manuscript metadata, the standard UM/OM conventions paragraph, and the sign-off. The editor section starts on the following page and may span multiple pages. Every editor and reviewer comment is reproduced verbatim in a shaded box, followed by the authors' response outside the box. Each reviewer starts on a fresh page.
+
 ## Required inputs
 
 Use this skill when you have at least:
 
 1. `Decision file`
    - PDF, DOCX, TXT, exported email, or similar.
-2. `Original submitted manuscript`
-   - the version reviewed by the journal, preferably the original PDF and source when available.
-3. `Letter Overleaf project ID`
+2. `Letter Overleaf project ID`
    - the project that contains the response letter.
-4. `Manuscript Overleaf project ID`
+3. `Manuscript Overleaf project ID`
    - the project that contains the revised paper.
+
+The original submitted manuscript is useful when available for baseline comparisons and original numbering, but is not required to initialize the workflow.
 
 Optional inputs:
 
@@ -78,6 +82,8 @@ Typical progression:
 
 - [SKILL.md](./SKILL.md): main skill instructions
 - [bundled-skills/template-letter/SKILL.md](./bundled-skills/template-letter/SKILL.md): bundled response-letter rules
+- [bundled-skills/template-letter/references/format-contract.md](./bundled-skills/template-letter/references/format-contract.md): authoritative response-letter layout and wording contract
+- [bundled-skills/template-letter/assets/LetterR2-template.tex](./bundled-skills/template-letter/assets/LetterR2-template.tex): reusable LaTeX skeleton derived from the established Overleaf template
 - [bundled-skills/overleaf-paper-sync/SKILL.md](./bundled-skills/overleaf-paper-sync/SKILL.md): bundled Overleaf Git synchronization rules
 - [references/comment-lifecycle.md](./references/comment-lifecycle.md): state machine for each comment
 - [assets/revision-tracker-template.md](./assets/revision-tracker-template.md): tracker template
